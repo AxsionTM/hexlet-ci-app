@@ -24,6 +24,15 @@ jobs:
       - uses: jdx/mise-action@v5.6.0
       - run: mise run setup
       - run: exit 1
+      - run: exit 1
+      - run: exit 1
+      - run: exit 1
+      - run: exit 1
+      - run: exit 1
+      - run: exit 1
+      - run: exit 1
+      - run: exit 1
+      - run: exit 1
       - run: mise run test
 
   verify:
