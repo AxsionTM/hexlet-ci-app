@@ -38,7 +38,11 @@ mise run test
 ```sh
 mise run lint
 ```
-
+test
+test
+test
+test
+test
 ---
 
 [![Hexlet Ltd. logo](https://raw.githubusercontent.com/Hexlet/assets/master/images/hexlet_logo128.png)](https://hexlet.io/?utm_source=github&utm_medium=link&utm_campaign=hexlet-ci-app)
