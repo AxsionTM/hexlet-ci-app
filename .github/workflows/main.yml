@@ -46,3 +46,4 @@ jobs:
         run: mise run lint
       - name: Wait for tests
         wait: tests
+
