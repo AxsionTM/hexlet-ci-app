@@ -63,6 +63,8 @@ jobs:
       - run: mise run lint
 
   test:
+    env:
+      cache-mode: none
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -83,7 +85,7 @@ jobs:
         run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
 
       - name: Cache pnpm store
-        uses: actions/cache@v4.3.0
+        uses: actions/cache@v4
         with:
           path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
           key: ${{ runner.os }}-${{ matrix.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
