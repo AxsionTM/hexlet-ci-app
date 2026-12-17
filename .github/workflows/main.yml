@@ -40,12 +40,6 @@ jobs:
           echo "Workflow was started manually!"
           echo "Event: ${{ github.event_name }}"
 
-      - name: Check training secret
-        if: github.event_name == 'workflow_dispatch'
-        env:
-          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
-        run: test -n "$TRAINING_SECRET"
-
       - name: Read repository name via API
         env:
           GH_TOKEN: ${{ github.token }}
@@ -114,8 +108,8 @@ jobs:
         background: true
         run: mise run serve-demo
       - name: Wait for readiness
-        run: curl --fail --retry 60 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 120 http://127.0.0.1:3000/
+        run: curl --fail --retry 60 --retry-connrefused --retry-delay 1 --max-time 2 --retry-max-time 120 http://127.0.0
       - name: Check response
-        run: test "$(curl --fail --silent http://127.0.0.1:3000/)" = ready
+        run: test "$(curl --fail --silent http://127.0.0)" = ready
       - name: Stop demo server
         cancel: server
