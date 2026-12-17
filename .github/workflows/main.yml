@@ -88,7 +88,7 @@ jobs:
         run: echo "STORE_PATH=$(pnpm store path)" >> "$GITHUB_OUTPUT"
 
       - name: Cache pnpm store
-        uses: actions/cache@v4.3.0
+        uses: actions/cache@v4
         with:
           path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
           key: ${{ runner.os }}-${{ matrix.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
@@ -133,9 +133,16 @@ jobs:
   verify:
     name: CI result
     needs: [lint, test, inspect-report]
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-26.04
     steps:
-      - run: echo "All checks passed"
+      - name: Check required jobs status
+        run: |
+          if [ "${{ needs.lint.result }}" != "success" ] || [ "${{ needs.test.result }}" != "success" ] || [ "${{ needs.inspect-report.result }}" != "success" ]; then
+            echo "One or more required jobs failed!"
+            exit 1
+          fi
+          echo "All required checks passed!"
 
   parallel-demo:
     runs-on: ubuntu-26.04
